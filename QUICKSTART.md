@@ -1,8 +1,8 @@
 # Deploy in 60 Seconds
 
 ## Local
-python3 -m http.server 8000
-# Visit http://localhost:8000
+python3 -m http.server 8001
+# Visit http://localhost:8001
 
 ## Vercel
 npx vercel --prod

@@ -8,8 +8,8 @@ Bot-resistant, bilingual AI engineering quiz powered by Alien ID proof-of-humani
 
 ```bash
 cd /home/jocoundhindside/projects/ai-terms-sprint
-python3 -m http.server 8000
-# Open http://localhost:8000
+python3 -m http.server 8001
+# Open http://localhost:8001
 ```
 
 ## Deploy
