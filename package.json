@@ -1,0 +1,10 @@
+{
+  "name": "ai-terms-sprint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Terms Sprint — اردو + English hackathon submission",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8000"
+  }
+}

@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="AI Terms Sprint — Bilingual AI engineering quiz with Alien ID proof-of-humanity and micropayments.">
+    <title>AI Terms Sprint — اردو + English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --bg-soft: #1a1a1a;
+            --primary: #00d4aa;
+            --secondary: #7c3aed;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --danger: #ef4444;
+            --radius-card: 12px;
+            --radius-btn: 8px;
+            --shadow: 0 4px 24px rgba(0, 212, 170, 0.08);
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @font-face {
+            font-family: 'UrduFallback';
+            src: local('Jameel Noori Nastaleeq'), local('Noto Nastaliq Urdu'), local('Urdu Typesetting');
+            unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        *::-webkit-scrollbar {
+            display: none;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            overflow: hidden;
+        }
+
+        .no-transition * {
+            transition: none !important;
+        }
+
+        .app {
+            position: relative;
+            width: min(100%, 480px);
+            height: 100%;
+            margin: 0 auto;
+            direction: ltr !important;
+            overflow: hidden;
+            background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+        }
+
+        .sandbox-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 50;
+            font-size: 11px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--primary);
+            border: 1px solid rgba(0, 212, 170, 0.35);
+            border-radius: 999px;
+            padding: 4px 10px;
+            background: rgba(0, 212, 170, 0.08);
+        }
+
+        .lang-float {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 50;
+            min-height: 34px;
+            border-radius: 999px;
+            padding: 0 12px;
+            border: 1px solid rgba(124, 58, 237, 0.45);
+            background: rgba(124, 58, 237, 0.2);
+            color: #ddd6fe;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lang-float:active {
+            transform: scale(0.97);
+        }
+
+        .screen {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: translateX(30px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            padding: 80px 24px 24px;
+            overflow: auto;
+        }
+
+        .screen.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .screen.exit-left {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .panel {
+            background: var(--bg-soft);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-card);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .textual {
+            direction: ltr;
+            text-align: left;
+        }
+
+        [data-lang="ur"] .textual {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Noto Nastaliq Urdu', 'UrduFallback', serif;
+        }
+
+        [data-lang="en"] .textual {
+            direction: ltr;
+            text-align: left;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .body {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #d1d5db;
+            margin-bottom: 20px;
+        }
+
+        .caption {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .stack {
+            display: grid;
+            gap: 14px;
+        }
+
+        .btn {
+            width: 100%;
+            border: none;
+            border-radius: var(--radius-btn);
+            padding: 14px 16px;
+            background: #222;
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            min-height: 48px;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+            transition: transform 0.1s ease;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #02261f;
+        }
+
+        .btn-secondary {
+            background: rgba(124, 58, 237, 0.2);
+            color: #ddd6fe;
+            border: 1px solid rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .status-pill {
+            border-radius: 999px;
+            font-size: 13px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--muted);
+            display: inline-block;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .meta-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 4px;
+            border-radius: 999px;
+            background: #2b2b2b;
+            overflow: hidden;
+            direction: ltr !important;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(90deg, #00d4aa, #7c3aed);
+        }
+
+        .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            direction: ltr !important;
+        }
+
+        .timer {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.03em;
+        }
+
+        .quiz-option {
+            position: relative;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e5e7eb;
+            font-weight: 500;
+        }
+
+        [data-lang="en"] .quiz-option {
+            padding-left: 16px;
+            padding-right: 48px;
+            text-align: left;
+        }
+
+        [data-lang="ur"] .quiz-option {
+            padding-right: 16px;
+            padding-left: 48px;
+            text-align: right;
+            font-family: 'Noto Nastaliq Urdu', 'UrduFallback', serif;
+        }
+
+        .quiz-option::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            transform: translateY(-50%);
+            transition: var(--transition);
+        }
+
+        [data-lang="en"] .quiz-option::after {
+            right: 16px;
+        }
+
+        [data-lang="ur"] .quiz-option::after {
+            left: 16px;
+        }
+
+        .quiz-option.selected::after {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.2);
+        }
+
+        @keyframes correct-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 212, 170, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(0, 212, 170, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 212, 170, 0); }
+        }
+
+        @keyframes wrong-shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .answer-correct { animation: correct-pulse 0.5s ease-out; }
+        .answer-wrong { animation: wrong-shake 0.4s ease; }
+
+        @keyframes skeleton-pulse {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+            background-size: 200% 100%;
+            animation: skeleton-pulse 1.5s ease-in-out infinite;
+            border-radius: 8px;
+        }
+
+        .skeleton-line {
+            height: 16px;
+            margin-bottom: 10px;
+        }
+
+        .skeleton-line:last-child {
+            width: 70%;
+            margin-bottom: 0;
+        }
+
+        .feedback-card {
+            min-height: 220px;
+            display: grid;
+            align-content: center;
+            gap: 14px;
+        }
+
+        .feedback-good {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .feedback-bad {
+            color: #fca5a5;
+            font-weight: 700;
+        }
+
+        .result-score {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1;
+            margin: 6px 0 10px;
+        }
+
+        .hidden-live {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            border: 0;
+            padding: 0;
+            clip: rect(0 0 0 0);
+            overflow: hidden;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="no-transition">
+    <div class="app" id="app-root">
+        <div class="sandbox-badge" id="sandbox-badge">Sandbox</div>
+        <button class="lang-float" id="lang-toggle-global" aria-label="Switch to Urdu" data-en="اردو" data-ur="English">اردو</button>
+
+        <main class="screen active" id="home-screen" aria-label="Home screen">
+            <section class="panel textual">
+                <p class="caption" data-en="Proof of Humanity × AI Learning" data-ur="پروف آف ہیومینٹی × AI لرننگ">Proof of Humanity × AI Learning</p>
+                <h1 class="title" data-en="AI Terms Sprint" data-ur="AI ٹرمز سپرنٹ">AI Terms Sprint</h1>
+                <p class="body" data-en="A bilingual speed quiz for real AI builders. Login with Alien ID, pay entry, and win rewards for high scores."
+                   data-ur="حقیقی AI بلڈرز کے لیے دو لسانی اسپیڈ کوئز۔ Alien ID سے لاگ اِن کریں، انٹری فیس ادا کریں، اور اعلیٰ اسکور پر انعام جیتیں۔">
+                   A bilingual speed quiz for real AI builders. Login with Alien ID, pay entry, and win rewards for high scores.
+                </p>
+                <div class="stack">
+                    <button class="btn btn-primary" id="login-btn" aria-label="Login with Alien" data-en="Login with Alien" data-ur="Alien سے لاگ اِن کریں">Login with Alien</button>
+                    <button class="btn btn-ghost" id="pay-btn" aria-label="Pay entry fee" data-en="Pay $1 Entry" data-ur="$1 انٹری ادا کریں" disabled>Pay $1 Entry</button>
+                    <button class="btn btn-primary" id="start-btn" aria-label="Start quiz" data-en="Start Quiz" data-ur="کوئز شروع کریں" disabled>Start Quiz</button>
+                </div>
+                <div style="margin-top:18px;" class="stack">
+                    <span class="status-pill" id="auth-status" data-en="Not logged in" data-ur="لاگ اِن نہیں">Not logged in</span>
+                    <span class="status-pill" id="payment-status" data-en="Entry fee pending" data-ur="انٹری فیس باقی ہے">Entry fee pending</span>
+                </div>
+            </section>
+        </main>
+
+        <section class="screen" id="quiz-screen" aria-label="Quiz screen">
+            <div class="top-row">
+                <p class="caption textual" id="progress-label">Question 1 / 8</p>
+                <p class="timer" id="timer" aria-live="polite">02:00</p>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="Quiz progress">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <article class="panel textual" style="margin-top:16px;">
+                <h2 class="title" id="question-text" style="font-size:24px; line-height:1.4; margin-bottom:18px;"></h2>
+                <div class="stack" id="options-container" role="radiogroup" aria-label="Answer options"></div>
+            </article>
+        </section>
+
+        <section class="screen" id="feedback-screen" aria-label="Feedback screen">
+            <article class="panel textual feedback-card">
+                <p class="caption" data-en="Immediate Feedback" data-ur="فوری فیڈبیک">Immediate Feedback</p>
+                <h2 class="title" id="feedback-title" style="font-size:24px;"></h2>
+                <p class="body" id="feedback-explanation" style="margin-bottom:0;"></p>
+            </article>
+        </section>
+
+        <section class="screen" id="result-screen" aria-label="Result screen">
+            <article class="panel textual">
+                <p class="caption" data-en="Session Complete" data-ur="سیشن مکمل">Session Complete</p>
+                <h2 class="title" id="result-title" data-en="Your Score" data-ur="آپ کا اسکور">Your Score</h2>
+                <p class="result-score" id="result-score" aria-live="assertive">0 / 8</p>
+                <p class="body" id="result-subtitle" style="margin-bottom:16px;"></p>
+
+                <div class="meta-grid">
+                    <div class="meta-card">
+                        <p class="caption" data-en="Session ID" data-ur="سیشن آئی ڈی">Session ID</p>
+                        <p id="result-session">-</p>
+                    </div>
+                    <div class="meta-card">
+                        <p class="caption" data-en="Reward Tx" data-ur="ریوارڈ ٹرانزیکشن">Reward Tx</p>
+                        <p id="result-reward">-</p>
+                    </div>
+                </div>
+
+                <div class="stack" style="margin-top:18px;">
+                    <button class="btn btn-primary" id="again-btn" aria-label="Play quiz again" data-en="Play Again" data-ur="دوبارہ کھیلیں">Play Again</button>
+                </div>
+            </article>
+        </section>
+
+        <section class="screen" id="loading-screen" aria-label="Loading screen">
+            <article class="panel">
+                <div class="skeleton skeleton-line"></div>
+                <div class="skeleton skeleton-line"></div>
+                <div class="skeleton skeleton-line"></div>
+            </article>
+        </section>
+    </div>
+
+    <div id="screen-reader-announcer" class="hidden-live" aria-live="polite"></div>
+
+    <script>
+        // ══════════════════════════════════════════════════════════
+        // 🛸 ALIEN CONFIGURATION — REPLACE THESE WITH YOUR CREDENTIALS
+        // Register your app at https://dev.alien.org/ to get these values
+        // ══════════════════════════════════════════════════════════
+        const ALIEN_CONFIG = {
+            APP_SLUG: 'ai-terms-sprint',        // ← Your registered slug from dev.alien.org
+            APP_ID: 'YOUR_APP_ID_HERE',         // ← Your App ID from dev.alien.org
+            ENVIRONMENT: 'sandbox',             // ← 'sandbox' for testing, 'production' for live
+            API_BASE: 'https://api.alien.org/v1',
+            REDIRECT_URI: window.location.origin, // ← Auto-detects your deploy URL
+            SCOPES: ['auth', 'wallet', 'profile'],
+        };
+
+        // ══════════════════════════════════════════════════════════
+        // 💰 PAYMENT CONFIGURATION
+        // ══════════════════════════════════════════════════════════
+        const PAYMENT_CONFIG = {
+            STUB_MODE: true,                    // ← Set false when real Alien Wallet is connected
+            REWARD_STUB: true,                  // ← Set false when real reward payouts work
+            ENTRY_FEE: 1.00,                    // USD
+            REWARD_AMOUNT: 0.50,                // USD
+            PASS_THRESHOLD: 6,                  // out of 8 questions
+            CURRENCY: 'ALIEN',                  // or 'USD' or 'USDC'
+        };
+
+        // ══════════════════════════════════════════════════════════
+        // 🎨 APP CONFIGURATION — DO NOT CHANGE UNLESS YOU KNOW WHAT YOU'RE DOING
+        // ══════════════════════════════════════════════════════════
+        const APP_CONFIG = {
+            TOTAL_QUESTIONS: 8,
+            TIME_LIMIT_SECONDS: 120,
+            SESSION_ID_LENGTH: 10,
+            VERSION: '1.0.0',
+            BUILD_DATE: new Date().toISOString().split('T')[0],
+        };
+
+        const QUESTIONS = [
+            {
+                id: 1,
+                en: {
+                    question: "You're serving a model at 150 tokens/sec but users report slow responses. The model generates 500-token responses. What's the ACTUAL user-perceived latency?",
+                    options: [
+                        "150ms — tokens/sec is the latency",
+                        "~3.3 seconds — 500 tokens ÷ 150 tokens/sec",
+                        "500ms — one token per response",
+                        "Depends on batch size only"
+                    ],
+                    correct: 1,
+                    explanation: "Throughput (tokens/sec) × response length = total generation time. 500 ÷ 150 ≈ 3.3 seconds. This is why tokens/sec alone is misleading without knowing output length."
+                },
+                ur: {
+                    question: "آپ ایک ماڈل 150 ٹوکنز/سیکنڈ پر چلا رہے ہیں لیکن صارفین سست جوابات کی شکایت کر رہے ہیں۔ ماڈل 500 ٹوکن کے جوابات بناتا ہے۔ صارف کو محسوس ہونے والی اصل تاخیر کیا ہے؟",
+                    options: [
+                        "150ms — ٹوکنز/سیکنڈ ہی تاخیر ہے",
+                        "~3.3 سیکنڈ — 500 ÷ 150 ٹوکنز/سیکنڈ",
+                        "500ms — ایک ٹوکن فی جواب",
+                        "صرف بیچ سائز پر منحصر ہے"
+                    ],
+                    correct: 1,
+                    explanation: "تھروپٹ (ٹوکنز/سیکنڈ) × جواب کی لمبائی = کل وقت۔ 500 ÷ 150 ≈ 3.3 سیکنڈ۔"
+                }
+            },
+            {
+                id: 2,
+                en: {
+                    question: "Your API returns a 429 status code during peak traffic. What is this, and what's the correct client-side response?",
+                    options: [
+                        "Server error — switch to a different API endpoint",
+                        "Rate limit exceeded — implement exponential backoff with jitter",
+                        "Authentication expired — refresh the token",
+                        "Model overloaded — reduce context window size"
+                    ],
+                    correct: 1,
+                    explanation: "429 = Too Many Requests (rate limit). Exponential backoff with jitter prevents thundering herd. Never retry immediately — you'll make it worse."
+                },
+                ur: {
+                    question: "آپ کی API پیک ٹریفک میں 429 سٹیٹس کوڈ واپس کرتی ہے۔ یہ کیا ہے اور کلائنٹ سائیڈ درست جواب کیا ہے؟",
+                    options: [
+                        "سرور ایرر — دوسرے API اینڈ پوائنٹ پر جائیں",
+                        "ریٹ لمٹ — ایکسپونینشل بیک آف جِٹر کے ساتھ",
+                        "تصدیق ختم — ٹوکن ریفریش کریں",
+                        "ماڈل اوورلوڈ — کانٹیکسٹ ونڈو کم کریں"
+                    ],
+                    correct: 1,
+                    explanation: "429 = بہت زیادہ درخواستیں (ریٹ لمٹ)۔ جِٹر کے ساتھ ایکسپونینشل بیک آف تھنڈرنگ ہرڈ سے بچاتا ہے۔"
+                }
+            },
+            {
+                id: 3,
+                en: {
+                    question: "You have a 128K context window model. Your system prompt is 2K tokens, each user message averages 500 tokens, and you keep 20 conversation turns. How many tokens are left for the model's response?",
+                    options: [
+                        "128,000 — context window is only for output",
+                        "~106,000 — subtract system prompt and conversation history",
+                        "64,000 — half for input, half for output",
+                        "0 — you've exceeded the context window"
+                    ],
+                    correct: 1,
+                    explanation: "Context window = input + output. System (2K) + 20 turns × 500 tokens × 2 (user+assistant) = 22K. Remaining: 128K - 22K = ~106K. Always budget your context window."
+                },
+                ur: {
+                    question: "آپ کے پاس 128K کانٹیکسٹ ونڈو ماڈل ہے۔ سسٹم پرامپٹ 2K ٹوکن، ہر صارف پیغام اوسطاً 500 ٹوکن، اور آپ 20 بات چیت رکھتے ہیں۔ ماڈل کے جواب کے لیے کتنے ٹوکن بچے؟",
+                    options: [
+                        "128,000 — کانٹیکسٹ ونڈو صرف آؤٹ پٹ کے لیے ہے",
+                        "~106,000 — سسٹم پرامپٹ اور بات چیت کی تاریخ منہا کریں",
+                        "64,000 — آدھا ان پٹ، آدھا آؤٹ پٹ",
+                        "0 — آپ نے کانٹیکسٹ ونڈو سے تجاوز کر لیا"
+                    ],
+                    correct: 1,
+                    explanation: "کانٹیکسٹ ونڈو = ان پٹ + آؤٹ پٹ۔ سسٹم (2K) + 20 ٹرنز × 500 × 2 = 22K۔ بقایا: 128K - 22K = ~106K۔"
+                }
+            },
+            {
+                id: 4,
+                en: {
+                    question: "You're processing 10,000 documents through an LLM. Sequential processing takes 8 hours. What technique could reduce this to ~30 minutes?",
+                    options: [
+                        "Use a larger model with more parameters",
+                        "Batching — send multiple documents per API call with concurrent requests",
+                        "Increase the temperature to generate faster",
+                        "Reduce max_tokens to speed up each call"
+                    ],
+                    correct: 1,
+                    explanation: "Batching + concurrency = massive throughput gains. Most APIs support batch endpoints. 16x parallelism turns 8hrs into 30min. Temperature affects quality, not speed."
+                },
+                ur: {
+                    question: "آپ 10,000 دستاویزات LLM سے پروسیس کر رہے ہیں۔ ترتیب وار پروسیسنگ 8 گھنٹے لیتی ہے۔ کون سی تکنیک اسے ~30 منٹ میں کم کر سکتی ہے؟",
+                    options: [
+                        "زیادہ پیرامیٹرز والا بڑا ماڈل استعمال کریں",
+                        "بیچنگ — فی API کال متعدد دستاویزات بیک وقت بھیجیں",
+                        "ٹمپریچر بڑھائیں تاکہ تیزی سے بنائے",
+                        "max_tokens کم کریں تاکہ ہر کال تیز ہو"
+                    ],
+                    correct: 1,
+                    explanation: "بیچنگ + ہم آہنگی = بڑے پیمانے پر تھروپٹ۔ 16 گنا متوازی 8 گھنٹے کو 30 منٹ بنا دیتا ہے۔"
+                }
+            },
+            {
+                id: 5,
+                en: {
+                    question: "Your RAG system retrieves relevant chunks but the model still hallucinates. What's the most likely root cause?",
+                    options: [
+                        "The embedding model is too small",
+                        "Retrieved chunks are relevant but lack the specific answer — the model fills gaps with confabulation",
+                        "The vector database is corrupted",
+                        "RAG doesn't work with modern LLMs"
+                    ],
+                    correct: 1,
+                    explanation: "RAG retrieval ≠ RAG accuracy. If chunks are topically relevant but don't contain the exact answer, the model will confidently fabricate one. Fix: add 'If the context doesn't contain the answer, say so' to your prompt."
+                },
+                ur: {
+                    question: "آپ کا RAG سسٹم متعلقہ حصے بازیاب کرتا ہے لیکن ماڈل پھر بھی غلط معلومات دیتا ہے۔ سب سے ممکنہ وجہ کیا ہے؟",
+                    options: [
+                        "ایمبیڈنگ ماڈل بہت چھوٹا ہے",
+                        "بازیاب حصے متعلقہ ہیں لیکن مخصوص جواب نہیں رکھتے — ماڈل خلا پُر کرتا ہے",
+                        "ویکٹر ڈیٹا بیس خراب ہے",
+                        "RAG جدید LLMs کے ساتھ کام نہیں کرتا"
+                    ],
+                    correct: 1,
+                    explanation: "RAG بازیابی ≠ RAG درستگی۔ اگر حصے موضوعاتی طور پر متعلقہ ہیں لیکن جواب نہیں رکھتے تو ماڈل اعتماد سے غلط جواب بنائے گا۔"
+                }
+            },
+            {
+                id: 6,
+                en: {
+                    question: "You deployed a model and it works great in testing but fails in production. Your eval suite passes 95% of cases. What's wrong with your evals?",
+                    options: [
+                        "95% is too low — you need 100%",
+                        "Your eval dataset doesn't represent production distribution — it tests easy cases and misses edge cases / adversarial inputs",
+                        "Evals don't work for language models",
+                        "You need more parameters in the model"
+                    ],
+                    correct: 1,
+                    explanation: "Distribution mismatch is the #1 eval failure. Test data that doesn't mirror real user behavior gives false confidence. Always include adversarial, edge-case, and out-of-distribution examples."
+                },
+                ur: {
+                    question: "آپ نے ماڈل تعینات کیا اور ٹیسٹنگ میں بہترین کام کرتا ہے لیکن پروڈکشن میں ناکام ہو جاتا ہے۔ آپ کا eval سویٹ 95% کیسز پاس کرتا ہے۔ آپ کے evals میں کیا غلط ہے؟",
+                    options: [
+                        "95% بہت کم ہے — آپ کو 100% چاہیے",
+                        "آپ کا eval ڈیٹاسیٹ پروڈکشن تقسیم کی نمائندگی نہیں کرتا — آسان کیسز ٹیسٹ کرتا ہے",
+                        "Evals زبان ماڈلز کے لیے کام نہیں کرتے",
+                        "ماڈل میں مزید پیرامیٹرز چاہیں"
+                    ],
+                    correct: 1,
+                    explanation: "تقسیم کا فرق #1 eval ناکامی ہے۔ ہمیشہ مخالفانہ اور ایج کیس مثالیں شامل کریں۔"
+                }
+            },
+            {
+                id: 7,
+                en: {
+                    question: "TTFT (Time to First Token) on your streaming endpoint is 2.8 seconds. Users perceive this as 'broken'. What architectural change has the highest impact?",
+                    options: [
+                        "Switch to a non-streaming endpoint",
+                        "Reduce system prompt length, use prompt caching, and pre-warm the model with a keep-alive request",
+                        "Increase max_tokens so the model generates faster",
+                        "Add a CDN in front of the API"
+                    ],
+                    correct: 1,
+                    explanation: "TTFT is dominated by prompt processing time. Shorter system prompts, cached prefixes, and pre-warmed connections directly reduce TTFT. CDN doesn't help API latency."
+                },
+                ur: {
+                    question: "آپ کے اسٹریمنگ اینڈ پوائنٹ پر TTFT 2.8 سیکنڈ ہے۔ صارفین اسے 'ٹوٹا ہوا' سمجھتے ہیں۔ کون سی آرکیٹیکچرل تبدیلی سب سے زیادہ اثر رکھتی ہے؟",
+                    options: [
+                        "نان اسٹریمنگ اینڈ پوائنٹ پر جائیں",
+                        "سسٹم پرامپٹ چھوٹا کریں، پرامپٹ کیشنگ، اور ماڈل کو کیپ الائیو سے گرم رکھیں",
+                        "max_tokens بڑھائیں تاکہ ماڈل تیزی سے بنائے",
+                        "API کے سامنے CDN لگائیں"
+                    ],
+                    correct: 1,
+                    explanation: "TTFT پرامپٹ پروسیسنگ ٹائم سے طے ہوتا ہے۔ چھوٹے سسٹم پرامپٹس، کیشڈ پریفکسز، اور پری وارمڈ کنکشنز۔"
+                }
+            },
+            {
+                id: 8,
+                en: {
+                    question: "You're building a chatbot for a legal firm. What's the MINIMUM viable eval strategy before going live?",
+                    options: [
+                        "Manual testing by the development team",
+                        "Multi-layered: automated factuality checks against known docs + adversarial red-teaming + domain expert review + production monitoring with human-in-the-loop escalation",
+                        "Run the model against a benchmark dataset and check accuracy",
+                        "A/B test with real users and measure satisfaction"
+                    ],
+                    correct: 1,
+                    explanation: "Legal = high stakes. You need factuality evals (does it cite real clauses?), adversarial tests (can it be tricked into bad advice?), expert review (do lawyers approve?), AND production monitoring. Anything less is negligent."
+                },
+                ur: {
+                    question: "آپ ایک قانونی فرم کے لیے چیٹ بوٹ بنا رہے ہیں۔ لائیو جانے سے پہلے کم از کم eval حکمت عملی کیا ہے؟",
+                    options: [
+                        "ڈویلپمنٹ ٹیم کی دستی ٹیسٹنگ",
+                        "ملٹی لیئرڈ: خودکار حقائق جانچ + مخالفانہ ریڈ ٹیمنگ + ڈومین ماہر جائزہ + پروڈکشن مانیٹرنگ",
+                        "بینچ مارک ڈیٹاسیٹ پر ماڈل چلائیں اور درستگی جانچیں",
+                        "اصل صارفین کے ساتھ A/B ٹیسٹ اور اطمینان ناپیں"
+                    ],
+                    correct: 1,
+                    explanation: "قانونی = اعلی خطرہ۔ آپ کو حقائق evals، مخالفانہ ٹیسٹس، ماہر جائزہ، اور پروڈکشن مانیٹرنگ سب چاہیں۔"
+                }
+            }
+        ];
+
+        const state = {
+            currentQuestion: 0,
+            score: 0,
+            answers: [],
+            sessionId: '',
+            startTime: null,
+            timerId: null,
+            user: null,
+            paymentTx: null,
+            rewardTx: null,
+            lang: 'en',
+            isTransitioning: false,
+            screen: 'home-screen',
+            quizEnded: false,
+        };
+
+        const screenIds = ['home-screen', 'quiz-screen', 'feedback-screen', 'result-screen', 'loading-screen'];
+
+        const AlienSDK = {
+            client: null,
+            isStub: false,
+
+            async init() {
+                try {
+                    if (typeof window.Alien !== 'undefined') {
+                        this.client = new window.Alien({
+                            appSlug: ALIEN_CONFIG.APP_SLUG,
+                            appId: ALIEN_CONFIG.APP_ID,
+                            environment: ALIEN_CONFIG.ENVIRONMENT,
+                            scope: ALIEN_CONFIG.SCOPES,
+                        });
+                        await this.client.initialize();
+                        this.isStub = false;
+                        console.log('[Alien] SDK initialized with real credentials');
+                        return true;
+                    }
+                    throw new Error('SDK not loaded');
+                } catch (e) {
+                    console.warn('[Alien] SDK not available, falling back to stub mode:', e.message);
+                    this.isStub = true;
+                    return this.initStub();
+                }
+            },
+
+            async initStub() {
+                this.isStub = true;
+                console.log('[Alien] Running in stub mode — simulating authentication');
+                return true;
+            },
+
+            async login() {
+                if (!this.isStub && this.client) {
+                    const authUrl = `https://alien.org/oauth/authorize?` +
+                        `client_id=${ALIEN_CONFIG.APP_ID}&` +
+                        `app_slug=${ALIEN_CONFIG.APP_SLUG}&` +
+                        `response_type=code&` +
+                        `scope=${ALIEN_CONFIG.SCOPES.join('+')}&` +
+                        `redirect_uri=${encodeURIComponent(ALIEN_CONFIG.REDIRECT_URI)}`;
+
+                    const popup = window.open(authUrl, 'AlienAuth', 'width=500,height=700,scrollbars=yes');
+
+                    return new Promise((resolve, reject) => {
+                        const timeout = setTimeout(() => {
+                            reject(new Error('Authentication timeout'));
+                            if (popup) popup.close();
+                        }, 120000);
+
+                        window.addEventListener('message', function handler(event) {
+                            if (event.origin !== 'https://alien.org') return;
+                            clearTimeout(timeout);
+                            window.removeEventListener('message', handler);
+
+                            if (event.data.type === 'ALIEN_AUTH_SUCCESS') {
+                                resolve({
+                                    alienId: event.data.alienId,
+                                    username: event.data.username,
+                                    isVerified: event.data.verified,
+                                    verificationLevel: event.data.verificationLevel,
+                                    accessToken: event.data.token,
+                                });
+                                popup.close();
+                            } else if (event.data.type === 'ALIEN_AUTH_ERROR') {
+                                reject(new Error(event.data.message || 'Auth failed'));
+                                popup.close();
+                            }
+                        });
+                    });
+                }
+
+                await new Promise((r) => setTimeout(r, 1200 + Math.random() * 800));
+                const stubId = 'alien_' + Array.from(crypto.getRandomValues(new Uint8Array(8))).map((b) => b.toString(16).padStart(2, '0')).join('');
+                return {
+                    alienId: stubId,
+                    username: `human_${stubId.slice(-6)}`,
+                    isVerified: true,
+                    verificationLevel: 'biometric+social',
+                    accessToken: 'stub_token_' + Date.now(),
+                };
+            },
+
+            async requestPayment(amount, currency) {
+                if (PAYMENT_CONFIG.STUB_MODE) {
+                    await new Promise((r) => setTimeout(r, 800 + Math.random() * 600));
+                    return {
+                        success: true,
+                        txId: 'tx_stub_' + Date.now().toString(36),
+                        amount,
+                        currency,
+                        timestamp: new Date().toISOString(),
+                    };
+                }
+
+                try {
+                    const result = await this.client.wallet.requestPayment({
+                        amount,
+                        currency: currency || PAYMENT_CONFIG.CURRENCY,
+                        description: 'AI Terms Sprint — Quiz Entry Fee',
+                        appSlug: ALIEN_CONFIG.APP_SLUG,
+                    });
+                    return { success: true, txId: result.transactionId, ...result };
+                } catch (e) {
+                    return { success: false, error: e.message };
+                }
+            },
+
+            async sendReward(alienId, amount, currency) {
+                if (PAYMENT_CONFIG.REWARD_STUB) {
+                    await new Promise((r) => setTimeout(r, 600 + Math.random() * 400));
+                    return {
+                        success: true,
+                        txId: 'reward_stub_' + Date.now().toString(36),
+                        amount,
+                        recipient: alienId,
+                        timestamp: new Date().toISOString(),
+                    };
+                }
+
+                try {
+                    const result = await this.client.wallet.sendReward({
+                        recipientAlienId: alienId,
+                        amount,
+                        currency: currency || PAYMENT_CONFIG.CURRENCY,
+                        description: 'AI Terms Sprint — Quiz Reward',
+                        appSlug: ALIEN_CONFIG.APP_SLUG,
+                    });
+                    return { success: true, txId: result.transactionId, ...result };
+                } catch (e) {
+                    return { success: false, error: e.message };
+                }
+            },
+        };
+
+        const el = {
+            root: document.documentElement,
+            announcer: document.getElementById('screen-reader-announcer'),
+            langToggleGlobal: document.getElementById('lang-toggle-global'),
+            loginBtn: document.getElementById('login-btn'),
+            payBtn: document.getElementById('pay-btn'),
+            startBtn: document.getElementById('start-btn'),
+            authStatus: document.getElementById('auth-status'),
+            paymentStatus: document.getElementById('payment-status'),
+            progressLabel: document.getElementById('progress-label'),
+            progressFill: document.getElementById('progress-fill'),
+            progressTrack: document.querySelector('.progress-track'),
+            timer: document.getElementById('timer'),
+            questionText: document.getElementById('question-text'),
+            optionsContainer: document.getElementById('options-container'),
+            feedbackTitle: document.getElementById('feedback-title'),
+            feedbackExplanation: document.getElementById('feedback-explanation'),
+            resultTitle: document.getElementById('result-title'),
+            resultScore: document.getElementById('result-score'),
+            resultSubtitle: document.getElementById('result-subtitle'),
+            resultSession: document.getElementById('result-session'),
+            resultReward: document.getElementById('result-reward'),
+            againBtn: document.getElementById('again-btn'),
+            sandboxBadge: document.getElementById('sandbox-badge'),
+        };
+
+        function announceToScreenReader(message) {
+            el.announcer.textContent = '';
+            requestAnimationFrame(() => {
+                el.announcer.textContent = message;
+            });
+        }
+
+        function t(en, ur) {
+            return state.lang === 'ur' ? ur : en;
+        }
+
+        function formatTime(seconds) {
+            const safe = Math.max(0, seconds);
+            const mm = String(Math.floor(safe / 60)).padStart(2, '0');
+            const ss = String(safe % 60).padStart(2, '0');
+            return `${mm}:${ss}`;
+        }
+
+        function generateSessionId(length = 10) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            const array = crypto.getRandomValues(new Uint8Array(length));
+            return Array.from(array, (b) => chars[b % chars.length]).join('');
+        }
+
+        function setButtonsState() {
+            el.payBtn.disabled = !state.user;
+            el.startBtn.disabled = !(state.user && state.paymentTx);
+        }
+
+        function updateLocalizedStaticText() {
+            document.querySelectorAll('[data-en][data-ur]').forEach((node) => {
+                node.textContent = node.getAttribute(`data-${state.lang}`);
+            });
+            el.langToggleGlobal.setAttribute('aria-label', state.lang === 'en' ? 'Switch to Urdu' : 'انگریزی میں تبدیل کریں');
+            el.root.setAttribute('data-lang', state.lang);
+            if (state.screen === 'quiz-screen') renderQuestion();
+            if (state.screen === 'result-screen') renderResult();
+        }
+
+        function toggleLanguage() {
+            state.lang = state.lang === 'en' ? 'ur' : 'en';
+            updateLocalizedStaticText();
+            const announcement = state.lang === 'ur' ? 'زبان اردو میں تبدیل ہو گئی' : 'Language switched to English';
+            announceToScreenReader(announcement);
+        }
+
+        function focusScreen(screenId) {
+            const screen = document.getElementById(screenId);
+            const target = screen.querySelector('button, [tabindex]:not([tabindex="-1"])');
+            if (target) target.focus();
+        }
+
+        function showScreen(nextId) {
+            if (state.screen === nextId) return;
+            const current = document.getElementById(state.screen);
+            const next = document.getElementById(nextId);
+            current.classList.remove('active');
+            current.classList.add('exit-left');
+            setTimeout(() => current.classList.remove('exit-left'), 250);
+            screenIds.forEach((id) => {
+                if (id !== nextId) document.getElementById(id).classList.remove('active');
+            });
+            next.classList.add('active');
+            state.screen = nextId;
+            setTimeout(() => focusScreen(nextId), 40);
+        }
+
+        async function withLoading(fn) {
+            const previous = state.screen;
+            showScreen('loading-screen');
+            await new Promise((r) => setTimeout(r, 250));
+            try {
+                await fn();
+            } finally {
+                if (state.screen === 'loading-screen') showScreen(previous);
+            }
+        }
+
+        function startTimer() {
+            clearInterval(state.timerId);
+            const endAt = Date.now() + APP_CONFIG.TIME_LIMIT_SECONDS * 1000;
+            const tick = () => {
+                const left = Math.floor((endAt - Date.now()) / 1000);
+                if (left <= 0) {
+                    el.timer.textContent = '00:00';
+                    clearInterval(state.timerId);
+                    finishQuiz(true);
+                    return;
+                }
+                el.timer.textContent = formatTime(left);
+            };
+            tick();
+            state.timerId = setInterval(tick, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(state.timerId);
+            state.timerId = null;
+        }
+
+        function renderQuestion() {
+            const q = QUESTIONS[state.currentQuestion][state.lang];
+            const index = state.currentQuestion + 1;
+            el.progressLabel.textContent = t(`Question ${index} / ${APP_CONFIG.TOTAL_QUESTIONS}`, `سوال ${index} / ${APP_CONFIG.TOTAL_QUESTIONS}`);
+            const pct = (state.currentQuestion / APP_CONFIG.TOTAL_QUESTIONS) * 100;
+            el.progressFill.style.width = `${pct}%`;
+            el.progressTrack.setAttribute('aria-valuenow', String(state.currentQuestion));
+            el.questionText.textContent = q.question;
+            el.optionsContainer.innerHTML = q.options.map((opt, i) => `
+                <button class="btn quiz-option" data-index="${i}" role="radio" aria-checked="false" aria-label="${opt}">${opt}</button>
+            `).join('');
+        }
+
+        async function showFeedback(isCorrect, explanation) {
+            el.feedbackTitle.className = `title ${isCorrect ? 'feedback-good' : 'feedback-bad'}`;
+            el.feedbackTitle.textContent = isCorrect ? t('Correct', 'درست') : t('Not quite', 'غلط');
+            el.feedbackExplanation.textContent = explanation;
+            showScreen('feedback-screen');
+            await new Promise((r) => setTimeout(r, 1500));
+        }
+
+        async function handleAnswer(index) {
+            if (state.isTransitioning || state.screen !== 'quiz-screen' || state.quizEnded) return;
+            state.isTransitioning = true;
+
+            const qData = QUESTIONS[state.currentQuestion];
+            const localized = qData[state.lang];
+            const isCorrect = index === qData.en.correct;
+            if (isCorrect) state.score += 1;
+
+            state.answers.push({
+                questionId: qData.id,
+                chosen: index,
+                correct: qData.en.correct,
+                isCorrect,
+            });
+
+            const options = Array.from(el.optionsContainer.querySelectorAll('.quiz-option'));
+            options.forEach((btn, i) => {
+                const picked = i === index;
+                btn.classList.toggle('selected', picked);
+                btn.setAttribute('aria-checked', picked ? 'true' : 'false');
+                if (picked) btn.classList.add(isCorrect ? 'answer-correct' : 'answer-wrong');
+                btn.disabled = true;
+            });
+
+            await new Promise((r) => setTimeout(r, 300));
+            await showFeedback(isCorrect, localized.explanation);
+
+            state.currentQuestion += 1;
+            if (state.currentQuestion >= APP_CONFIG.TOTAL_QUESTIONS) {
+                await finishQuiz(false);
+            } else {
+                showScreen('quiz-screen');
+                renderQuestion();
+            }
+
+            setTimeout(() => {
+                state.isTransitioning = false;
+            }, 500);
+        }
+
+        async function finishQuiz(isTimeout) {
+            if (state.quizEnded) return;
+            state.quizEnded = true;
+            stopTimer();
+            const passed = state.score >= PAYMENT_CONFIG.PASS_THRESHOLD;
+            if (passed && state.user) {
+                await withLoading(async () => {
+                    const reward = await AlienSDK.sendReward(state.user.alienId, PAYMENT_CONFIG.REWARD_AMOUNT, PAYMENT_CONFIG.CURRENCY);
+                    state.rewardTx = reward.success ? reward.txId : null;
+                });
+            }
+            renderResult(isTimeout);
+            showScreen('result-screen');
+            el.progressFill.style.width = '100%';
+            el.progressTrack.setAttribute('aria-valuenow', String(APP_CONFIG.TOTAL_QUESTIONS));
+            if (passed && typeof confetti === 'function') {
+                confetti({ particleCount: 100, spread: 65, origin: { y: 0.6 } });
+            }
+        }
+
+        function renderResult(isTimeout = false) {
+            const passed = state.score >= PAYMENT_CONFIG.PASS_THRESHOLD;
+            el.resultScore.textContent = `${state.score} / ${APP_CONFIG.TOTAL_QUESTIONS}`;
+            el.resultSubtitle.textContent = passed
+                ? t(`Passed! Reward sent: ${PAYMENT_CONFIG.REWARD_AMOUNT} ${PAYMENT_CONFIG.CURRENCY}`, `کامیاب! انعام بھیج دیا گیا: ${PAYMENT_CONFIG.REWARD_AMOUNT} ${PAYMENT_CONFIG.CURRENCY}`)
+                : t('Not passed this round. Score 6 or higher to unlock reward.', 'اس بار پاس نہیں ہوئے۔ انعام کے لیے 6 یا اس سے زیادہ اسکور کریں۔');
+            if (isTimeout) {
+                el.resultSubtitle.textContent = t('Time expired. Quiz auto-submitted.', 'وقت ختم ہو گیا۔ کوئز خودکار طور پر جمع ہو گیا۔');
+            }
+            el.resultSession.textContent = state.sessionId;
+            el.resultReward.textContent = state.rewardTx || t('No reward', 'کوئی انعام نہیں');
+            const announcement = t(`Quiz complete. You scored ${state.score} out of ${APP_CONFIG.TOTAL_QUESTIONS}.`, `کوئز مکمل۔ آپ کا اسکور ${state.score} از ${APP_CONFIG.TOTAL_QUESTIONS} ہے۔`);
+            announceToScreenReader(announcement);
+        }
+
+        function resetQuizState() {
+            stopTimer();
+            state.currentQuestion = 0;
+            state.score = 0;
+            state.answers = [];
+            state.sessionId = generateSessionId(APP_CONFIG.SESSION_ID_LENGTH);
+            state.startTime = Date.now();
+            state.rewardTx = null;
+            state.isTransitioning = false;
+            state.quizEnded = false;
+            el.timer.textContent = formatTime(APP_CONFIG.TIME_LIMIT_SECONDS);
+            el.progressFill.style.width = '0%';
+            el.progressTrack.setAttribute('aria-valuenow', '0');
+        }
+
+        async function handleLogin() {
+            await withLoading(async () => {
+                const profile = await AlienSDK.login();
+                state.user = profile;
+                el.authStatus.textContent = `${profile.username} · ${profile.verificationLevel}`;
+                el.paymentStatus.textContent = t('Entry fee pending', 'انٹری فیس باقی ہے');
+                setButtonsState();
+            });
+            showScreen('home-screen');
+            announceToScreenReader(t('Logged in with Alien ID', 'Alien ID سے لاگ اِن ہو گیا'));
+        }
+
+        async function handlePayment() {
+            await withLoading(async () => {
+                const payment = await AlienSDK.requestPayment(PAYMENT_CONFIG.ENTRY_FEE, PAYMENT_CONFIG.CURRENCY);
+                if (!payment.success) throw new Error(payment.error || 'Payment failed');
+                state.paymentTx = payment.txId;
+                el.paymentStatus.textContent = `${t('Paid', 'ادا شدہ')}: ${payment.txId}`;
+                setButtonsState();
+            });
+            showScreen('home-screen');
+            announceToScreenReader(t('Entry payment successful', 'انٹری ادائیگی کامیاب'));
+        }
+
+        function startQuizFlow() {
+            resetQuizState();
+            renderQuestion();
+            showScreen('quiz-screen');
+            startTimer();
+        }
+
+        function playAgain() {
+            state.paymentTx = null;
+            el.paymentStatus.textContent = t('Entry fee pending', 'انٹری فیس باقی ہے');
+            setButtonsState();
+            showScreen('home-screen');
+        }
+
+        function wireEvents() {
+            el.langToggleGlobal.addEventListener('click', toggleLanguage);
+            el.loginBtn.addEventListener('click', () => {
+                handleLogin().catch((err) => {
+                    console.error(err);
+                    alert(t('Login failed. Please try again.', 'لاگ اِن ناکام۔ دوبارہ کوشش کریں۔'));
+                });
+            });
+            el.payBtn.addEventListener('click', () => {
+                handlePayment().catch((err) => {
+                    console.error(err);
+                    alert(t('Payment failed. Please try again.', 'ادائیگی ناکام۔ دوبارہ کوشش کریں۔'));
+                });
+            });
+            el.startBtn.addEventListener('click', startQuizFlow);
+            el.againBtn.addEventListener('click', playAgain);
+
+            el.optionsContainer.addEventListener('click', (e) => {
+                const option = e.target.closest('.quiz-option');
+                if (option) {
+                    handleAnswer(parseInt(option.dataset.index, 10));
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (state.screen !== 'quiz-screen') return;
+                const number = parseInt(e.key, 10);
+                if (!Number.isNaN(number) && number >= 1 && number <= 4) {
+                    handleAnswer(number - 1);
+                }
+                if (e.key === 'Enter' || e.key === ' ') {
+                    const focused = document.activeElement;
+                    if (focused && focused.classList.contains('quiz-option')) {
+                        e.preventDefault();
+                        handleAnswer(parseInt(focused.dataset.index, 10));
+                    }
+                }
+            });
+        }
+
+        async function init() {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => {
+                    setTimeout(() => document.body.classList.remove('no-transition'), 100);
+                });
+            } else {
+                setTimeout(() => document.body.classList.remove('no-transition'), 100);
+            }
+
+            state.sessionId = generateSessionId(APP_CONFIG.SESSION_ID_LENGTH);
+            el.sandboxBadge.textContent = ALIEN_CONFIG.ENVIRONMENT === 'production' ? 'Live' : 'Sandbox';
+            await AlienSDK.init();
+            wireEvents();
+            updateLocalizedStaticText();
+            setButtonsState();
+            el.timer.textContent = formatTime(APP_CONFIG.TIME_LIMIT_SECONDS);
+        }
+
+        init().catch((e) => {
+            console.error('Initialization error:', e);
+        });
+    </script>
+</body>
+</html>
