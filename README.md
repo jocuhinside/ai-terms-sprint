@@ -24,3 +24,13 @@ Enable in GitHub UI:
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select branch **main** and folder **/(root)**.
 5. Save, wait for deployment, then open the Pages URL.
+
+## Claude Code release signing key
+
+This repo pins Anthropic's Claude Code release signing key at
+`security/claude-code-release-key.asc` (fingerprint
+`31DD DE24 DDFA B679 F42D 7BD2 BAA9 29FF 1A7E CACE`, uid
+`Anthropic Claude Code Release Signing <security@anthropic.com>`) so
+contributors can verify a Claude Code release manifest without trusting
+whatever key `downloads.claude.ai` serves at fetch time. See
+[`security/README.md`](security/README.md) for usage.
